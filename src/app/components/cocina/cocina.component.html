@@ -1,0 +1,32 @@
+<div class="container mt-5">
+  <div class="text-center mb-5">
+    <h1>👨‍🍳 El Recetario Maestro</h1>
+    <p>Busca ingredientes en inglés (ej: Chicken, Beef, Pasta)</p>
+    
+    <div class="d-flex justify-content-center">
+      <input 
+        type="text" 
+        class="form-control w-50 me-2" 
+        placeholder="Ej: Burger" 
+        [(ngModel)]="busqueda" 
+        (keyup.enter)="buscarRecetas()">
+      
+      <button class="btn btn-primary" (click)="buscarRecetas()">
+        Buscar Recetas
+      </button>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let receta of recetas">
+      <div class="card h-100 shadow-sm">
+        <img [src]="receta.strMealThumb" class="card-img-top" alt="Comida">
+        <div class="card-body">
+          <h5 class="card-title">{{ receta.strMeal }}</h5>
+          <p class="card-text">Categoría: {{ receta.strCategory }}</p>
+          <a [href]="receta.strYoutube" target="_blank" class="btn btn-sm btn-danger">Ver Video</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
